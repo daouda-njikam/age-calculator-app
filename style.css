@@ -1,0 +1,66 @@
+:root {
+    --purple: hsl(259, 100%, 65%);
+    --light-red: hsl(0, 100%, 67%);
+    --white: hsl(0, 0%, 100%);
+    --off-white: hsl(0, 0%, 94%);
+    --light-grey: hsl(0, 0%, 86%);
+    --smokey-grey: hsl(0, 1%, 44%);
+    --off-black: hsl(0, 0%, 8%);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--off-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 20px 20px 150px 20px; /* Le fameux coin arrondi */
+    width: 90%;
+    max-width: 700px;
+}
+
+.input-container {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.input-group { display: flex; flex-direction: column; width: 140px; }
+.input-group label { color: var(--smokey-grey); letter-spacing: 3px; font-size: 12px; margin-bottom: 5px; font-weight: 700; }
+.input-group input { 
+    padding: 10px 20px; font-size: 24px; font-weight: 800; border: 1px solid var(--light-grey); border-radius: 8px;
+}
+.input-group input:focus { outline: 1px solid var(--purple); }
+
+/* --- ÉTAT D'ERREUR (Image 2) --- */
+.input-group.error label { color: var(--light-red); }
+.input-group.error input { border-color: var(--light-red); }
+.error-text { color: var(--light-red); font-style: italic; font-size: 12px; margin-top: 5px; height: 15px; }
+
+.divider { position: relative; display: flex; align-items: center; margin: 2rem 0; }
+hr { width: 100%; border: 0.5px solid var(--light-grey); }
+.submit-btn { 
+    background: var(--purple); border-radius: 50%; width: 70px; height: 70px; border: none;
+    position: absolute; right: 0; cursor: pointer; transition: 0.3s;
+}
+.submit-btn:hover { background: var(--off-black); }
+
+.results h1 { font-size: 70px; font-weight: 800; font-style: italic; line-height: 1.1; color: var(--off-black); }
+.results span { color: var(--purple); }
+
+/* --- MOBILE (Image 3) --- */
+@media (max-width: 600px) {
+    .card { padding: 2rem; border-radius: 20px 20px 100px 20px; }
+    .input-container { gap: 1rem; }
+    .input-group { width: 100%; }
+    .divider hr { position: absolute; top: 50%; }
+    .submit-btn { position: relative; margin: 0 auto; width: 60px; height: 60px; }
+    .results h1 { font-size: 50px; }
+}
